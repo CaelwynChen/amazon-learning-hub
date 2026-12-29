@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>一人亚马逊跨境学习工作台 · 日本站核心 & 全球延伸 (0成本多设备协同)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- 顶部全局控制栏 -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btn-toggle-sidebar" class="icon-btn" title="展开/收起课程目录" aria-label="展开课程目录">
+          ☰
+        </button>
+        <div class="brand" id="brand-home">
+          <span class="brand-logo">📦</span>
+          <div class="brand-text">
+            <div class="brand-title">一人亚马逊 0→1 学习工作台</div>
+            <div class="brand-sub">日本站核心 · 全球延伸 · 抖音/小红书口播拆解库</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="main-nav" id="main-nav">
+        <button class="nav-tab active" data-view="roadmap">🗺️ 闯关地图</button>
+        <button class="nav-tab" data-view="reader">📖 课程精读</button>
+        <button class="nav-tab" data-view="videos">🎬 视频学习库 <span class="nav-count" id="nav-video-count">0</span></button>
+        <button class="nav-tab" data-view="kanban">📋 进度看板</button>
+        <button class="nav-tab" data-view="labs">🧪 实战实验室</button>
+        <button class="nav-tab" data-view="launch">🚀 90天推品表</button>
+        <button class="nav-tab" data-view="resources">🎁 0元资源库</button>
+      </nav>
+
+      <div class="topbar-right">
+        <button class="btn btn-sm" id="btn-quick-add-video" title="粘贴抖音/小红书链接或上传本地视频">
+          ＋ 添加视频
+        </button>
+        <div class="search-trigger" id="btn-open-search" title="全文检索课程与视频口播 (⌘K / Ctrl+K)">
+          <span>🔍 搜课程 / 口播...</span>
+          <kbd>⌘K</kbd>
+        </div>
+        <button class="sync-pill" id="btn-open-sync" title="多设备协同与扫码直连">
+          <span class="sync-dot" id="sync-dot"></span>
+          <span id="sync-status-text">协同就绪</span>
+        </button>
+        <button class="icon-btn" id="btn-toggle-theme" title="切换深浅色护眼模式" aria-label="切换主题">
+          🌓
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace-body">
+      <!-- 左侧五大模块 22 节课目录树 -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-progress-card">
+          <div class="sp-row">
+            <span class="sp-label">总通关进度</span>
+            <strong class="sp-pct" id="sidebar-pct">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="sidebar-bar" style="width: 0%"></div>
+          </div>
+          <div class="sp-meta" id="sidebar-meta">已掌握 0 / 22 课 · 清单 0 项</div>
+        </div>
+
+        <div class="sidebar-filter">
+          <button class="filter-chip active" data-sfilter="all">全部 (22)</button>
+          <button class="filter-chip" data-sfilter="todo">未学</button>
+          <button class="filter-chip" data-sfilter="bookmark">⭐ 收藏</button>
+        </div>
+
+        <div class="sidebar-tree" id="sidebar-tree"></div>
+      </aside>
+
+      <!-- 移动端遮罩 -->
+      <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+      <!-- 主内容舞台 -->
+      <main class="stage" id="stage">
+        <div id="view-container"></div>
+      </main>
+    </div>
+
+    <!-- 手机端底部快捷导航栏 -->
+    <nav class="mobile-tabbar" id="mobile-tabbar">
+      <button class="m-tab active" data-view="roadmap"><span>🗺️</span><small>地图</small></button>
+      <button class="m-tab" data-view="reader"><span>📖</span><small>精读</small></button>
+      <button class="m-tab" data-view="videos"><span>🎬</span><small>视频库</small></button>
+      <button class="m-tab" data-view="kanban"><span>📋</span><small>看板</small></button>
+      <button class="m-tab" data-view="labs"><span>🧪</span><small>实验室</small></button>
+      <button class="m-tab" data-view="launch"><span>🚀</span><small>推新品</small></button>
+      <button class="m-tab" data-view="resources"><span>🎁</span><small>资源</small></button>
+    </nav>
+  </div>
+
+  <!-- 全局全文搜索弹窗 -->
+  <div class="modal-overlay hidden" id="search-modal">
+    <div class="modal-card search-modal-card">
+      <div class="search-input-row">
+        <span class="s-icon">🔍</span>
+        <input type="text" id="global-search-input" placeholder="输入关键词秒搜 22 节讲义与收藏视频口播稿（如：VC、父ASIN、スマイルSALE、Pacvue、SOV）..." autocomplete="off" />
+        <button class="btn-ghost btn-sm" id="btn-close-search">关闭 ESC</button>
+      </div>
+      <div class="search-quick-tags" id="search-quick-tags">
+        <span class="q-tag">VC与SC区别</span>
+        <span class="q-tag">父ASIN</span>
+        <span class="q-tag">スマイルSALE</span>
+        <span class="q-tag">Pacvue</span>
+        <span class="q-tag">SOV</span>
+        <span class="q-tag">溢价</span>
+        <span class="q-tag">JCT</span>
+        <span class="q-tag">90天</span>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <!-- 添加抖音/小红书视频链接 & 上传本地视频弹窗 -->
+  <div class="modal-overlay hidden" id="video-add-modal">
+    <div class="modal-card sync-modal-card">
+      <div class="modal-header">
+        <h3>🎬 添加抖音 / 小红书爆款视频或本地视频</h3>
+        <button class="icon-btn" id="btn-close-video-add">✕</button>
+      </div>
+      <div id="video-add-body"></div>
+    </div>
+  </div>
+
+  <!-- 视频详情与口播逐字稿精读弹窗 -->
+  <div class="modal-overlay hidden" id="video-detail-modal">
+    <div class="modal-card video-detail-modal-card">
+      <div id="video-detail-body"></div>
+    </div>
+  </div>
+
+  <!-- 多设备协同与云同步弹窗 -->
+  <div class="modal-overlay hidden" id="sync-modal">
+    <div class="modal-card sync-modal-card">
+      <div class="modal-header">
+        <h3>📱💻 多设备实时协同中心（100% 零费用）</h3>
+        <button class="icon-btn" id="btn-close-sync">✕</button>
+      </div>
+      <div class="sync-modal-body" id="sync-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="./data/curriculum-bundle.js"></script>
+  <script src="./qrcode.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
