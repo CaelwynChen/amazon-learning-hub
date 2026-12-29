@@ -3,6 +3,57 @@
  * 支持：局域网多设备 SSE 实时协同 + 本地离线缓存 + GitHub Secret Gist 免费云同步
  */
 (function () {
+  // 公网访问口令锁（本机 localhost / 局域网 Wi-Fi 免输；公网访问需口令，一次解锁后本机记住）
+  const PASSCODE_HASH = '09f3e4b2006743ca48e8ecece2c445bbb10763120adace726be527041697e34e';
+  const AUTH_STORAGE_KEY = 'amz_solo_hub_unlocked_v1';
+  const hostNow = window.location.hostname || '';
+  const isLocalPrivate =
+    hostNow === 'localhost' ||
+    hostNow === '127.0.0.1' ||
+    hostNow === '' ||
+    /^192\.168\./.test(hostNow) ||
+    /^10\./.test(hostNow) ||
+    /^172\.(1[6-9]|2\d|3[01])\./.test(hostNow);
+
+  async function sha256Hex(str) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf))
+      .map(b => b.toString(16).padStart(2, '0'))
+      .join('');
+  }
+
+  function setupAuthGate() {
+    const gate = document.getElementById('auth-gate');
+    const appEl = document.getElementById('app');
+    if (!gate || isLocalPrivate || localStorage.getItem(AUTH_STORAGE_KEY) === PASSCODE_HASH) {
+      return;
+    }
+    appEl.classList.add('hidden');
+    gate.classList.remove('hidden');
+    const form = document.getElementById('auth-gate-form');
+    const inp = document.getElementById('auth-gate-input');
+    const err = document.getElementById('auth-gate-err');
+    setTimeout(() => inp && inp.focus(), 50);
+    form.addEventListener('submit', async ev => {
+      ev.preventDefault();
+      const val = (inp.value || '').trim();
+      try {
+        const h = await sha256Hex(val);
+        if (h === PASSCODE_HASH) {
+          localStorage.setItem(AUTH_STORAGE_KEY, PASSCODE_HASH);
+          gate.classList.add('hidden');
+          appEl.classList.remove('hidden');
+        } else {
+          err.textContent = '❌ 口令不正确，请重新输入';
+          inp.select();
+        }
+      } catch (_) {
+        err.textContent = '请在 HTTPS 环境下解锁';
+      }
+    });
+  }
+  setupAuthGate();
+
   const DATA = window.CURRICULUM_DATA;
   if (!DATA) {
     document.getElementById('view-container').innerHTML =

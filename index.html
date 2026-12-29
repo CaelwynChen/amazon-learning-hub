@@ -3,10 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
   <title>一人亚马逊跨境学习工作台 · 日本站核心 & 全球延伸 (0成本多设备协同)</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <!-- 公网访问口令锁屏（仅在非本地局域网环境生效） -->
+  <div id="auth-gate" class="auth-gate hidden">
+    <div class="auth-gate-card">
+      <div style="font-size:40px;margin-bottom:8px">🔒</div>
+      <h2 style="font-size:19px;font-weight:800;margin-bottom:6px">私密学习工作台 · 请输入访问口令</h2>
+      <p style="font-size:12.5px;color:var(--text-sec);margin-bottom:16px">本页面仅限授权成员查看，已禁止搜索引擎收录。本设备输入一次即可自动记住。</p>
+      <form id="auth-gate-form">
+        <input type="password" id="auth-gate-input" class="form-input" placeholder="请输入访问口令" autocomplete="off" style="text-align:center;font-size:16px;letter-spacing:2px;margin-bottom:10px" required />
+        <button type="submit" class="btn" style="width:100%;justify-content:center;padding:10px">🔓 解锁进入工作台</button>
+      </form>
+      <div id="auth-gate-err" style="font-size:12px;color:var(--danger);margin-top:8px;min-height:18px"></div>
+    </div>
+  </div>
+
   <div id="app" class="app-shell">
     <!-- 顶部全局控制栏 -->
     <header class="topbar">

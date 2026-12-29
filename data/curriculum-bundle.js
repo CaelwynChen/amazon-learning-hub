@@ -1,5 +1,5 @@
 window.CURRICULUM_DATA = {
-  "generatedAt": "2026-12-29T01:43:40.727Z",
+  "generatedAt": "2026-12-29T03:06:25.429Z",
   "stats": {
     "totalModules": 5,
     "totalLessons": 22,
